@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tic-Cat-Toe</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Tic-Cat-Toe</h1>
+      <button type="button" id="mute" class="small"></button>
+    </header>
+
+    <section id="menu">
+      <div class="heroes">
+        <span data-art="cat"></span>
+        <b>vs</b>
+        <span data-art="dog"></span>
+      </div>
+      <form id="menu-form">
+        <fieldset>
+          <legend>Opponent</legend>
+          <label><input type="radio" name="mode" value="friend" checked><span>A friend</span></label>
+          <label><input type="radio" name="mode" value="computer"><span>The computer</span></label>
+        </fieldset>
+        <div id="computer-options" hidden>
+          <fieldset>
+            <legend>You play as</legend>
+            <label><input type="radio" name="side" value="cat" checked><span>Cat</span></label>
+            <label><input type="radio" name="side" value="dog"><span>Puppy</span></label>
+          </fieldset>
+          <fieldset>
+            <legend>Difficulty</legend>
+            <label><input type="radio" name="difficulty" value="easy"><span>Easy</span></label>
+            <label><input type="radio" name="difficulty" value="medium" checked><span>Medium</span></label>
+            <label><input type="radio" name="difficulty" value="hard"><span>Hard</span></label>
+          </fieldset>
+        </div>
+        <button type="submit" class="primary">Play</button>
+      </form>
+    </section>
+
+    <section id="game" hidden>
+      <div class="scores">
+        <div><span class="icon" data-art="cat"></span>Cat<strong id="score-cat">0</strong></div>
+        <div><span class="icon">🤝</span>Draws<strong id="score-draw">0</strong></div>
+        <div><span class="icon" data-art="dog"></span>Puppy<strong id="score-dog">0</strong></div>
+      </div>
+      <p id="status" role="status"></p>
+      <div id="board">
+        <svg id="win-line" viewBox="0 0 300 300" aria-hidden="true">
+          <line pathLength="1"/>
+        </svg>
+      </div>
+      <div class="actions">
+        <button type="button" id="again" class="primary">Restart round</button>
+        <button type="button" id="back">Menu</button>
+        <button type="button" id="reset">Reset score</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="logic.js"></script>
+  <script src="art.js"></script>
+  <script src="sound.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
